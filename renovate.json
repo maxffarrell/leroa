@@ -13,17 +13,29 @@
 		{
 			"matchUpdateTypes": ["minor", "patch", "pin", "digest"],
 			"automerge": true,
-			"automergeType": "branch"
+			"automergeType": "pr"
 		},
 		{
 			"matchDepTypes": ["devDependencies"],
 			"automerge": true,
-			"automergeType": "branch"
+			"automergeType": "pr"
 		},
 		{
 			"matchUpdateTypes": ["minor", "patch"],
 			"groupName": "weekly-minor-patch-updates"
+		},
+		{
+			"description": "Keep the TypeScript JavaScript compiler API until Svelte and typescript-eslint support TypeScript 7",
+			"matchManagers": ["npm"],
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "<7.0.0"
+		},
+		{
+			"description": "Table 9 removes APIs used by the application's data tables",
+			"matchManagers": ["npm"],
+			"matchPackageNames": ["@tanstack/table-core"],
+			"allowedVersions": "<9.0.0"
 		}
 	],
-	"platformAutomerge": true
+	"platformAutomerge": false
 }
