@@ -1,5 +1,11 @@
 # leroa
 
+## 0.4.6
+
+### Patch Changes
+
+- Refresh application dependencies in the released image.
+
 ## 0.4.5
 
 ### Patch Changes
