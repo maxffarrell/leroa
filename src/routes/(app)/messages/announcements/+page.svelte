@@ -10,6 +10,7 @@
 	import Megaphone from '@lucide/svelte/icons/megaphone';
 	import Trash from '@lucide/svelte/icons/trash-2';
 	import Mail from '@lucide/svelte/icons/mail';
+	import { confirmDelete } from '#lib/components/ui/confirm-delete-dialog/index.js';
 
 	const items = $derived(await getAnnouncements());
 	let composing = $state(page.url.searchParams.has('new'));
@@ -18,13 +19,16 @@
 		if (page.url.searchParams.has('new')) composing = true;
 	});
 
-	async function remove(id: string, subject: string) {
-		if (
-			!confirm(
-				`Remove "${subject}" from the resident portal? Emails already sent can't be recalled.`
-			)
-		)
-			return;
+	function remove(id: string, subject: string) {
+		confirmDelete({
+			title: `Remove "${subject}" from the resident portal?`,
+			description: "Emails already sent can't be recalled.",
+			confirm: { text: 'Remove' },
+			onConfirm: () => removeNow(id)
+		});
+	}
+
+	async function removeNow(id: string) {
 		try {
 			await deleteAnnouncement(id);
 			toast.success('Announcement removed');
@@ -52,15 +56,14 @@
 			<Empty.Header>
 				<Empty.Media variant="icon"><Megaphone /></Empty.Media>
 				<Empty.Title>No announcements yet</Empty.Title>
-				<Empty.Description
-					>Post a notice to one property or all of them. Residents see it in their portal, and you
-					can email it too.</Empty.Description
-				>
+				<Empty.Description>
+					Post a notice to one property or all of them. Residents see it in their portal, and you
+					can email it too.
+				</Empty.Description>
 			</Empty.Header>
-			<Empty.Content
-				><Button onclick={() => (composing = true)}><Megaphone /> New announcement</Button
-				></Empty.Content
-			>
+			<Empty.Content>
+				<Button onclick={() => (composing = true)}><Megaphone /> New announcement</Button>
+			</Empty.Content>
 		</Empty.Root>
 	{:else}
 		<ul class="space-y-3">
@@ -75,9 +78,9 @@
 								<Badge variant="secondary">{a.propertyName ?? 'All properties'}</Badge>
 								<span>{formatDate(a.createdAt)}{a.sentByName ? ` · ${a.sentByName}` : ''}</span>
 								<span>{a.recipientCount} resident{a.recipientCount === 1 ? '' : 's'}</span>
-								{#if a.emailed}<span class="inline-flex items-center gap-1"
-										><Mail class="size-3" /> Emailed</span
-									>{/if}
+								{#if a.emailed}<span class="inline-flex items-center gap-1">
+										<Mail class="size-3" /> Emailed
+									</span>{/if}
 							</p>
 						</div>
 						<Button
@@ -85,8 +88,10 @@
 							variant="ghost"
 							class="-mt-1 -mr-2 text-muted-foreground"
 							aria-label="Remove announcement"
-							onclick={() => remove(a.id, a.subject)}><Trash /></Button
+							onclick={() => remove(a.id, a.subject)}
 						>
+							<Trash />
+						</Button>
 					</div>
 					<p class="mt-3 line-clamp-6 text-sm whitespace-pre-wrap">{a.body}</p>
 				</li>

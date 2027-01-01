@@ -1,5 +1,35 @@
 # leroa
 
+## 0.4.6
+
+### Patch Changes
+
+- Refresh application dependencies in the released image.
+
+## 0.4.5
+
+### Patch Changes
+
+- c9237be: Update dependencies to latest versions and patch security vulnerabilities.
+
+## 0.4.4
+
+### Patch Changes
+
+- 60d04ed: Restore "Try the live demo" copy on the demo sign-in card so the installed deploy helper's login verification matches again.
+
+## 0.4.3
+
+### Patch Changes
+
+- 5ebaf2f: Fix deploy verify: check the login page for the current "Explore a seeded demo" copy instead of the removed "Try the live demo" text.
+
+## 0.4.2
+
+### Patch Changes
+
+- 9041f29: Restore the full-width sticky demo banner and replace native browser controls (confirm dialogs, details/summary) with shadcn-svelte AlertDialog and Collapsible components.
+
 ## 0.4.1
 
 ### Patch Changes
